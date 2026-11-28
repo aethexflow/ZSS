@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: "npm" # Ya pip, maven, etc.
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "04:00"
+    
+    # 🌟 ADVANCED: Grouping (Minor aur Patch updates ko 1 PR mein combine karna)
+    groups:
+      production-deps:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      development-deps:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+
+    # Major updates (e.g., v1 to v2) hamesha alag PR mein aayengi
+    open-pull-requests-limit: 10
+    
+    # Kisi specific package ko ignore karna agar aapko nahi chahiye
+    ignore:
+      - dependency-name: "react"
+        versions: ["18.x"] # Example: React 18 ke updates ignore karo
+
+    commit-message:
+      prefix: "chore(deps)"
